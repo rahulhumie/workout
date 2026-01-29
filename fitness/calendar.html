@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker – Calendar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html">Today</a>
+            <a href="calendar.html" class="active">Calendar</a>
+        </nav>
+        <header>
+            <h1>📅 Workout Calendar</h1>
+            <p class="date-display">View any day and see your saved workout details.</p>
+        </header>
+        <div class="calendar-layout">
+            <div class="calendar-wrap">
+                <div class="calendar-header">
+                    <h2 id="calendar-month-label"></h2>
+                    <div>
+                        <button type="button" id="calendar-prev">Prev</button>
+                        <button type="button" id="calendar-next">Next</button>
+                    </div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+            </div>
+            <div id="day-detail" class="day-detail" style="display: none;">
+                <h2 id="day-detail-title"></h2>
+                <p class="detail-date" id="day-detail-date"></p>
+                <div id="day-detail-content"></div>
+            </div>
+        </div>
+    </div>
+    <script src="workout-data.js"></script>
+    <script src="calendar.js"></script>
+</body>
+</html>

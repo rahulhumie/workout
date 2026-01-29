@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker - Workout Calendar</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="index.html" class="active">Today</a>
+            <a href="calendar.html">Calendar</a>
+        </nav>
+        <header>
+            <h1>💪 Fitness Tracker</h1>
+            <div class="date-display">
+                <p id="current-date"></p>
+                <p id="workout-day"></p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Workout Display -->
+            <div id="workout-container" class="workout-container">
+                <!-- Workout content will be dynamically generated -->
+            </div>
+
+            <!-- Progress Chart (Sunday only) -->
+            <div id="progress-chart-container" class="chart-container" style="display: none;">
+                <h2>Weekly Progress</h2>
+                <canvas id="progress-chart"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script src="workout-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

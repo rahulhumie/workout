@@ -1,0 +1,467 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #1a1a1d;
+    --bg-card: #252529;
+    --bg-card-hover: #2d2d32;
+    --text-primary: #f0f0f0;
+    --text-muted: #b0b0b8;
+    --text-heading: #ffffff;
+    --accent: #6b6b7a;
+    --accent-dim: #5a5a68;
+    --border: #3a3a40;
+    --success: #4ade80;
+    --input-bg: #1e1e22;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-primary);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Nav */
+.nav {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+.nav a:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+}
+.nav a.active {
+    background: var(--bg-card-hover);
+    color: var(--text-heading);
+    border-color: var(--text-muted);
+}
+
+header {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--text-heading);
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.date-display {
+    color: var(--text-muted);
+}
+
+.date-display p {
+    margin: 5px 0;
+    font-size: 1.1em;
+}
+
+#workout-day {
+    font-weight: bold;
+    color: var(--text-heading);
+    font-size: 1.3em;
+}
+
+.workout-container {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.workout-section {
+    margin-bottom: 40px;
+}
+
+.workout-section h2 {
+    color: var(--text-heading);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.workout-section h3 {
+    color: var(--text-muted);
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.workout-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.workout-section li {
+    padding: 8px 0;
+    font-size: 1.1em;
+    color: var(--text-muted);
+}
+
+/* Checklist */
+.checklist {
+    list-style: none;
+    padding: 0;
+}
+.checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+}
+.checklist li:last-child {
+    border-bottom: none;
+}
+.checklist input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--text-muted);
+    cursor: pointer;
+}
+.checklist li.checked label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+.checklist label {
+    cursor: pointer;
+    flex: 1;
+}
+
+/* Checklist rows with per-item GIF (warm-up / stretch, same as exercise) */
+.checklist-with-gifs .checklist-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+.checklist-with-gifs .checklist-row:last-child {
+    border-bottom: none;
+}
+.checklist-item-gif {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+}
+
+.section-with-gif {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+.section-gif {
+    flex-shrink: 0;
+    width: 180px;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+}
+.section-gif-wrap {
+    flex-shrink: 0;
+}
+
+.exercise-item {
+    background: var(--input-bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.exercise-item:hover {
+    border-color: var(--accent-dim);
+    transform: translateY(-1px);
+}
+
+.exercise-gif {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+}
+
+.exercise-content {
+    flex: 1;
+}
+
+.exercise-name {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--text-heading);
+    margin-bottom: 15px;
+}
+
+.sets-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.set-input {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.set-input label {
+    font-size: 0.9em;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.set-input input {
+    padding: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 1em;
+    color: var(--text-primary);
+    transition: border-color 0.2s;
+}
+
+.set-input input:focus {
+    outline: none;
+    border-color: var(--text-muted);
+}
+
+.set-input input::placeholder {
+    color: var(--text-muted);
+}
+
+.save-btn {
+    background: var(--accent);
+    color: var(--text-heading);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 10px;
+}
+
+.save-btn:hover {
+    background: var(--accent-dim);
+    transform: translateY(-1px);
+}
+
+.save-btn:active {
+    transform: translateY(0);
+}
+
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.saved-indicator {
+    color: var(--success);
+    font-weight: bold;
+    margin-left: 10px;
+    display: none;
+}
+
+.saved-indicator.show {
+    display: inline;
+}
+
+.chart-container {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-top: 30px;
+}
+
+.chart-container h2 {
+    color: var(--text-heading);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+}
+
+/* Calendar page – centered */
+.calendar-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.calendar-wrap {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 420px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.calendar-header h2 {
+    color: var(--text-heading);
+    font-size: 1.4em;
+}
+.calendar-header button {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+}
+.calendar-header button:hover {
+    background: var(--bg-card-hover);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+.calendar-grid .day-label {
+    text-align: center;
+    font-size: 0.75em;
+    color: var(--text-muted);
+    padding: 6px 0;
+}
+.calendar-grid .day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    color: var(--text-primary);
+}
+.calendar-grid .day-cell:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border);
+}
+.calendar-grid .day-cell.other-month {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+.calendar-grid .day-cell.today {
+    border-color: var(--text-muted);
+    background: var(--bg-card-hover);
+    color: var(--text-heading);
+}
+.calendar-grid .day-cell.has-data {
+    border-color: var(--success);
+}
+
+.day-detail {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    max-height: 80vh;
+    overflow-y: auto;
+    width: 100%;
+}
+.day-detail h2 {
+    color: var(--text-heading);
+    margin-bottom: 16px;
+    font-size: 1.3em;
+}
+.day-detail .detail-date {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+.day-detail .exercise-item {
+    margin-bottom: 16px;
+}
+.day-detail .saved-weights {
+    color: var(--text-muted);
+    font-size: 0.95em;
+    margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+    .exercise-item {
+        flex-direction: column;
+    }
+
+    .exercise-gif {
+        width: 100%;
+        height: 200px;
+    }
+
+    .sets-container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .section-with-gif {
+        flex-direction: column;
+    }
+    .section-gif {
+        width: 100%;
+        height: 160px;
+    }
+}
